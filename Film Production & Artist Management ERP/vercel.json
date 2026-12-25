@@ -1,0 +1,14 @@
+{
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/demo-assets/(.*)", "destination": "/demo-assets/$1" },
+    { "source": "/templates/(.*)", "destination": "/templates/$1" },
+    { "source": "/logo.png", "destination": "/logo.png" },
+    { "source": "/favicon.png", "destination": "/favicon.png" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

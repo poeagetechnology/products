@@ -1,0 +1,15 @@
+export const BRAND = {
+  fullName: 'Poeage Marriage Hall Booking & Billing System',
+  shortName: 'Poeage Hall Manager',
+  tagline: 'Every Celebration, Perfectly Managed.',
+  company: 'Poeage',
+  companyTagline: 'Where Innovation Meets Excellence',
+  website: 'https://poeagetechnology.com',
+  logoLocal: '/logo.png',
+  logoRemote: '/logo.png',
+  currency: 'INR',
+  currencySymbol: '₹',
+  timezone: 'Asia/Kolkata',
+  dateFormat: 'dd/MM/yyyy',
+  disclosure: 'Demonstration environment — fictional data stored locally in this browser.',
+} as const;

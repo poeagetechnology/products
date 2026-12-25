@@ -1,0 +1,17 @@
+export const BRAND = {
+  fullName: 'Poeage Event Planning & Resource Management ERP',
+  shortName: 'Poeage Event Manager',
+  tagline: 'Plan Every Detail. Deliver Every Experience.',
+  developer: 'Poeage',
+  companyTagline: 'Where Innovation Meets Excellence',
+  website: 'https://poeagetechnology.com',
+  logoLocal: '/logo.png',
+  logoRemote: '/logo.png',
+  favicon: '/favicon.png',
+  currency: 'INR',
+  currencySymbol: '₹',
+  timezone: 'Asia/Kolkata',
+  dateFormat: 'dd/MM/yyyy',
+  version: '1.0.0',
+  demoNotice: 'Demonstration environment — fictional data stored locally in this browser.',
+} as const;

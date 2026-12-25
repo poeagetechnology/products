@@ -1,0 +1,20 @@
+export const BRANDING = {
+  fullName: 'Poeage Interior Design Project & Quotation Management System',
+  shortName: 'Poeage Interior Studio',
+  companyName: 'Poeage',
+  companyWebsite: 'https://poeagetechnology.com',
+  companyTagline: 'Where Innovation Meets Excellence',
+  productTagline: 'From Design Vision to Perfect Execution.',
+  officialLogoUrl: '/images/legendary-one-logo.png',
+  remoteLogoUrl: '/logo.png',
+  poweredBy: 'Powered by Poeage',
+  craftedByPrefix: 'Crafted By ',
+  craftedByName: 'Poeage',
+  defaultCity: 'Coimbatore, Tamil Nadu',
+  defaultPhone: '+91 422 450 0190',
+  defaultEmail: 'studio@poeageinteriors.demo',
+  defaultGstin: '33AAACL1234F1Z5 (Demo)',
+  defaultAddress: '42 Race Course Road, Coimbatore, Tamil Nadu 641018',
+  demoDisclaimer:
+    'Frontend-only demonstration. All data is stored locally in this browser (IndexedDB). No external backend, email, payment gateway, or certified tax/engineering service is connected.',
+} as const;

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Manrope", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-arch-navy: #243b53;
+  --color-arch-navy-dark: #172b3d;
+  --color-arch-slate: #607d8b;
+  --color-arch-terracotta: #b85c38;
+  --color-arch-concrete: #f4f5f3;
+  --color-arch-surface: #ffffff;
+  --color-arch-surface-alt: #e9edf0;
+  --color-arch-border: #d9e0e5;
+  --color-arch-ink: #17212b;
+  --color-arch-muted: #64717d;
+  --color-arch-success: #36775e;
+  --color-arch-warning: #b7812c;
+  --color-arch-danger: #b54545;
+  --color-arch-info: #3675a9;
+}
+
+:root {
+  --bg: #f4f5f3;
+  --surface: #ffffff;
+  --surface-alt: #e9edf0;
+  --surface-elevated: #ffffff;
+  --primary: #243b53;
+  --primary-dark: #172b3d;
+  --primary-fg: #ffffff;
+  --secondary: #607d8b;
+  --accent: #b85c38;
+  --accent-soft: #f6eae5;
+  --text-primary: #17212b;
+  --text-secondary: #64717d;
+  --border: #d9e0e5;
+  --border-strong: #bfc9d1;
+  --success: #36775e;
+  --warning: #b7812c;
+  --danger: #b54545;
+  --info: #3675a9;
+  --sidebar-bg: #172b3d;
+  --sidebar-fg: #e2e8ee;
+  --sidebar-muted: #98a9b9;
+  --sidebar-active: #243b53;
+  --sidebar-border: #253d53;
+}
+
+.dark {
+  --bg: #111820;
+  --surface: #1b2530;
+  --surface-alt: #253341;
+  --surface-elevated: #253341;
+  --primary: #a9c5de;
+  --primary-dark: #8fb1d0;
+  --primary-fg: #111820;
+  --secondary: #7f9bad;
+  --accent: #e09a77;
+  --accent-soft: #362822;
+  --text-primary: #f0f4f7;
+  --text-secondary: #a4b2be;
+  --border: #354452;
+  --border-strong: #465768;
+  --success: #5ab08e;
+  --warning: #dfa74c;
+  --danger: #e06d6d;
+  --info: #62a5da;
+  --sidebar-bg: #0c1218;
+  --sidebar-fg: #e6edf3;
+  --sidebar-muted: #8b9bab;
+  --sidebar-active: #1b2530;
+  --sidebar-border: #1e2a36;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint technical grid pattern — only for drawing & design studio canvases */
+.blueprint-grid {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, rgba(36, 59, 83, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 59, 83, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(36, 59, 83, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 59, 83, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(169, 197, 222, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(169, 197, 222, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(169, 197, 222, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(169, 197, 222, 0.04) 1px, transparent 1px);
+}
+
+/* Official Poeage developer credit gradient */
+.poeage-gradient-text {
+  background: linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 125, 139, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 125, 139, 0.55);
+}
+
+/* Print stylesheet */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #17212b !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
+
+.print-only {
+  display: none;
+}

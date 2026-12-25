@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #193B60;
+  --color-indigo-accent: #4F46E5;
+  --color-secondary-blue: #2563EB;
+  --color-teal-accent: #0D9488;
+  --color-gold-accent: #D4A853;
+}
+
+:root {
+  --bg: #F4F7FB;
+  --sidebar: #FFFFFF;
+  --surface: #FFFFFF;
+  --elevated: #F8FAFC;
+  --text-primary: #172B41;
+  --text-secondary: #60738A;
+  --border: #DFE6EE;
+  --accent: #4F46E5;
+  --navy: #193B60;
+  --ring: #2563EB;
+}
+
+.dark {
+  --bg: #0B1220;
+  --sidebar: #111C2E;
+  --surface: #182437;
+  --elevated: #203047;
+  --text-primary: #F1F5F9;
+  --text-secondary: #A3B3C7;
+  --border: #314158;
+  --accent: #818CF8;
+  --navy: #1E3A5F;
+  --ring: #818CF8;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html, body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.erp-elevated {
+  background-color: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.developer-credit-gradient {
+  background: linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .erp-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}

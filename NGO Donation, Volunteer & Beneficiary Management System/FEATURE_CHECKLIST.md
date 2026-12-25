@@ -1,0 +1,27 @@
+# FEATURE CHECKLIST — Poeage NGO Manager
+
+- [ ] Project foundation & configuration
+- [ ] Poeage branding, logo, gradient credit & favicon
+- [ ] Persistent IndexedDB schema (Dexie.js v1)
+- [ ] Deterministic Tamil Nadu NGO seed dataset
+- [ ] Dashboard (KPI cards, charts, Tamil Nadu district view, alerts, activity timeline, quick actions)
+- [ ] My Workspace, Calendar & Notifications
+- [ ] Donor Relationship Management (All, Groups, Individual, Corporate, Follow-ups, Comms, Sponsorships)
+- [ ] Fundraising (Donations, Receipts PDF, Recurring, Campaigns, Pledges, In-Kind)
+- [ ] Beneficiary Management (All, Applications, Eligibility Review, Cases, Assistance, Follow-ups, Households)
+- [ ] Volunteer Management (All, Applications, Assignments, Attendance, Training, Certificates PDF, Performance)
+- [ ] Program Management (Programs, Projects, Events, Field Activities, Calendar, Milestones, Outreach)
+- [ ] CSR & Grants (CSR Partners, CSR Projects, Grant Applications, Approved Grants, Utilization, Reporting)
+- [ ] Finance (Funds, Allocations, Budgets, Income, Expenses, Reimbursements, Accounting, Bank Reconciliation, Financial Statements)
+- [ ] Inventory (Donation Inventory, Warehouses, Procurement, Stock Movements, Relief Distribution, Stock Reports)
+- [ ] Impact & Monitoring (Dashboard, Indicators, Outcome Tracking, Surveys, Success Stories, Evaluations)
+- [ ] Organization (Employees, Departments, Branches, Tasks Kanban, Meetings, Documents, Compliance, Communications)
+- [ ] Analytics & Reports (Donation, Donor, Beneficiary, Volunteer, Program, CSR/Grant, Financial, Inventory, Impact)
+- [ ] Simulated Donor Portal & Volunteer Portal
+- [ ] Role-based demo permissions & switcher
+- [ ] Activity History, Recycle Bin, Settings (backup/restore/reset), Help & About
+- [ ] Ctrl+K Global Search
+- [ ] Light & Dark mode + Responsive layouts
+- [ ] Automated Unit & Integration Tests
+- [ ] TypeScript strict check, ESLint, Production Build
+- [ ] Browser Verification

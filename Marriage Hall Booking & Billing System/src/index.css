@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F8F6F2;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #F2EEE8;
+  --bg-sidebar: #30202C;
+  --bg-sidebar-active: #533044;
+  --text-sidebar-active: #FFF3DD;
+  --color-primary: #78283D;
+  --color-primary-hover: #602032;
+  --color-primary-fg: #FFFFFF;
+  --color-secondary: #56344C;
+  --color-secondary-fg: #FFFFFF;
+  --color-gold: #A78343;
+  --color-gold-bg: #F8F0DF;
+  --text-primary: #26212A;
+  --text-secondary: #625B64;
+  --text-muted: #746C76;
+  --border-color: #E5DED8;
+  --color-success: #18784B;
+  --color-info: #2563A6;
+  --color-warning: #A15C08;
+  --color-danger: #B42332;
+}
+
+.dark {
+  --bg-main: #18141B;
+  --bg-card: #27202A;
+  --bg-secondary: #312835;
+  --bg-sidebar: #211822;
+  --bg-sidebar-active: #533044;
+  --text-sidebar-active: #FFF3DD;
+  --color-primary: #E6A6B9;
+  --color-primary-hover: #F0B9CA;
+  --color-primary-fg: #18141B;
+  --color-secondary: #9E7391;
+  --color-secondary-fg: #18141B;
+  --color-gold: #E1C38A;
+  --color-gold-bg: #362C22;
+  --text-primary: #F7F2F4;
+  --text-secondary: #CEC3CB;
+  --text-muted: #AEA2AC;
+  --border-color: #443747;
+  --color-success: #86EFAC;
+  --color-info: #93C5FD;
+  --color-warning: #FCD34D;
+  --color-danger: #FCA5A5;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
+  html, body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: Manrope, "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 40, 61, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 40, 61, 0.45);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

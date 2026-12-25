@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-heading: 'Barlow', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: var(--poeage-primary);
+  --color-primary-dark: var(--poeage-primary-dark);
+  --color-secondary: var(--poeage-secondary);
+  --color-accent: var(--poeage-accent);
+  --color-bg: var(--poeage-bg);
+  --color-surface: var(--poeage-surface);
+  --color-surface-elevated: var(--poeage-surface-elevated);
+  --color-surface-muted: var(--poeage-surface-muted);
+  --color-text: var(--poeage-text);
+  --color-text-secondary: var(--poeage-text-secondary);
+  --color-border: var(--poeage-border);
+  --color-success: var(--poeage-success);
+  --color-warning: var(--poeage-warning);
+  --color-danger: var(--poeage-danger);
+  --color-info: var(--poeage-info);
+}
+
+:root {
+  --poeage-primary: #0f766e;
+  --poeage-primary-dark: #115e59;
+  --poeage-secondary: #334155;
+  --poeage-accent: #ea580c;
+  --poeage-bg: #f4f7f8;
+  --poeage-surface: #ffffff;
+  --poeage-surface-elevated: #ffffff;
+  --poeage-surface-muted: #edf2f4;
+  --poeage-text: #172b35;
+  --poeage-text-secondary: #64748b;
+  --poeage-border: #d9e3e7;
+  --poeage-success: #15803d;
+  --poeage-warning: #d97706;
+  --poeage-danger: #dc2626;
+  --poeage-info: #0284c7;
+  --poeage-sidebar-bg: #0f2229;
+  --poeage-sidebar-text: #d7e5ea;
+  --poeage-sidebar-muted: #8aa3ad;
+  --poeage-sidebar-border: #1e3740;
+  --poeage-sidebar-active: #0f766e;
+  color-scheme: light;
+}
+
+.dark {
+  --poeage-primary: #5eead4;
+  --poeage-primary-dark: #2dd4bf;
+  --poeage-secondary: #94a3b8;
+  --poeage-accent: #fb923c;
+  --poeage-bg: #101b20;
+  --poeage-surface: #18282e;
+  --poeage-surface-elevated: #22363d;
+  --poeage-surface-muted: #142228;
+  --poeage-text: #f1f5f9;
+  --poeage-text-secondary: #a3b8c1;
+  --poeage-border: #344950;
+  --poeage-success: #4ade80;
+  --poeage-warning: #fbbf24;
+  --poeage-danger: #f87171;
+  --poeage-info: #38bdf8;
+  --poeage-sidebar-bg: #0c1519;
+  --poeage-sidebar-text: #dce8ed;
+  --poeage-sidebar-muted: #7f97a1;
+  --poeage-sidebar-border: #203239;
+  --poeage-sidebar-active: #14534d;
+  color-scheme: dark;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--poeage-bg);
+  color: var(--poeage-text);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 118, 110, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.04) 1px, transparent 1px);
+}
+
+.poeage-gradient-text {
+  background: linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--poeage-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--poeage-text-secondary);
+}
+
+/* Print optimization */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

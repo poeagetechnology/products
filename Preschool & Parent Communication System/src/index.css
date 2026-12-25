@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F8FAF7;
+    --foreground: #24362F;
+    --card: #FFFFFF;
+    --card-foreground: #24362F;
+    --popover: #FFFFFF;
+    --popover-foreground: #24362F;
+    --primary: #277D76;
+    --primary-foreground: #FFFFFF;
+    --secondary: #8875C7;
+    --secondary-foreground: #FFFFFF;
+    --muted: #EEF3EF;
+    --muted-foreground: #69796F;
+    --accent: #F2B78D;
+    --accent-foreground: #24362F;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #DDE8E0;
+    --input: #DDE8E0;
+    --ring: #277D76;
+    --radius: 0.75rem;
+    --sidebar-bg: #28544B;
+    --sidebar-fg: #F1F7F3;
+    --sidebar-muted: #B6CEC5;
+    --sidebar-hover: rgba(255, 255, 255, 0.08);
+    --sidebar-active: rgba(255, 255, 255, 0.16);
+  }
+
+  .dark {
+    --background: #101C1A;
+    --foreground: #F1F7F3;
+    --card: #20342E;
+    --card-foreground: #F1F7F3;
+    --popover: #2B4139;
+    --popover-foreground: #F1F7F3;
+    --primary: #6DD0B8;
+    --primary-foreground: #101C1A;
+    --secondary: #A696DF;
+    --secondary-foreground: #101C1A;
+    --muted: #2B4139;
+    --muted-foreground: #A8BDB2;
+    --accent: #F2B78D;
+    --accent-foreground: #101C1A;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    --border: #3B5147;
+    --input: #3B5147;
+    --ring: #6DD0B8;
+    --sidebar-bg: #172A25;
+    --sidebar-fg: #F1F7F3;
+    --sidebar-muted: #A8BDB2;
+    --sidebar-hover: rgba(109, 208, 184, 0.08);
+    --sidebar-active: rgba(109, 208, 184, 0.18);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+.parent-large-text {
+  font-size: 1.075rem;
+}
+
+.table-compact td, .table-compact th {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+.poeage-gradient-text {
+  background: linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(39, 125, 118, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(39, 125, 118, 0.45);
+}

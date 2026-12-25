@@ -1,0 +1,17 @@
+export const BRAND = {
+  fullName: 'Poeage Yoga Class & Subscription Management System',
+  shortName: 'Poeage Yoga Manager',
+  tagline: 'Balanced Practice. Seamless Management.',
+  company: 'Poeage',
+  companyTagline: 'Where Innovation Meets Excellence',
+  websiteUrl: 'https://poeagetechnology.com',
+  logoLocal: '/logo.png',
+  logoFallback: '/logo.png',
+  category: 'Yoga Studio Management, Class Scheduling, Student Subscription Management, Instructor Management & BI',
+  currency: 'INR',
+  currencySymbol: '₹',
+  timezone: 'Asia/Kolkata',
+  dateFormat: 'dd/MM/yyyy',
+  demoDisclosure: 'Demonstration environment — fictional data stored locally in this browser.',
+  version: '1.0.0',
+} as const

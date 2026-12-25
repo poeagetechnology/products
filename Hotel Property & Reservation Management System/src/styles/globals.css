@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme — The Modern Hospitality Command Centre */
+    --background: 48 24% 96%;            /* #F7F6F2 */
+    --foreground: 160 11% 17%;           /* #262F2C */
+
+    --card: 0 0% 100%;                   /* #FFFFFF */
+    --card-foreground: 160 11% 17%;      /* #262F2C */
+
+    --surface: 0 0% 100%;                /* #FFFFFF */
+    --surface-secondary: 82 25% 94%;     /* #F0F3EB */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 11% 17%;
+
+    --primary: 162 48% 24%;              /* #205B49 */
+    --primary-hover: 161 51% 18%;        /* #174637 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 6% 22%;             /* #343B3B */
+    --secondary-foreground: 0 0% 100%;
+
+    --champagne: 42 36% 57%;             /* #B9A16B */
+    --champagne-foreground: 160 11% 17%;
+
+    --muted: 82 25% 94%;                 /* #F0F3EB */
+    --muted-foreground: 146 6% 42%;      /* #65716A */
+
+    --accent: 82 25% 93%;
+    --accent-foreground: 160 11% 17%;
+
+    --sidebar: 162 24% 19%;              /* #243B34 */
+    --sidebar-active: 154 22% 28%;       /* #38584A */
+    --sidebar-foreground: 50 25% 95%;
+    --sidebar-muted: 146 14% 72%;
+    --sidebar-border: 157 20% 26%;
+
+    --success: 151 57% 33%;              /* #248255 */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 36 67% 42%;               /* #B47A23 */
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 54% 53%;            /* #C74646 */
+    --destructive-foreground: 0 0% 100%;
+
+    --info: 215 44% 46%;                 /* #426DA9 */
+    --info-foreground: 0 0% 100%;
+
+    --border: 94 12% 89%;                /* #E2E6DF */
+    --input: 94 12% 86%;
+    --ring: 162 48% 24%;                 /* #205B49 */
+
+    --radius: 10px;
+  }
+
+  .dark {
+    /* Dark Theme — Evening Hospitality Command Centre */
+    --background: 157 18% 9%;            /* #121A17 */
+    --foreground: 60 27% 95%;            /* #F5F5ED */
+
+    --card: 155 18% 13%;                 /* #1C2823 */
+    --card-foreground: 60 27% 95%;       /* #F5F5ED */
+
+    --surface: 155 18% 13%;              /* #1C2823 */
+    --surface-secondary: 144 16% 19%;    /* #28372E */
+
+    --popover: 155 18% 13%;
+    --popover-foreground: 60 27% 95%;
+
+    --primary: 153 40% 62%;              /* #78C6A3 */
+    --primary-hover: 153 42% 54%;
+    --primary-foreground: 157 28% 10%;
+
+    --secondary: 144 16% 24%;
+    --secondary-foreground: 60 27% 95%;
+
+    --champagne: 43 49% 68%;             /* #D4BE86 */
+    --champagne-foreground: 157 28% 10%;
+
+    --muted: 144 16% 19%;                /* #28372E */
+    --muted-foreground: 135 10% 72%;     /* #B0BDB3 */
+
+    --accent: 144 16% 21%;
+    --accent-foreground: 60 27% 95%;
+
+    --sidebar: 152 30% 9%;               /* #111F18 */
+    --sidebar-active: 146 25% 25%;       /* #31513F */
+    --sidebar-foreground: 60 27% 95%;
+    --sidebar-muted: 135 12% 65%;
+    --sidebar-border: 140 16% 20%;
+
+    --success: 147 50% 59%;              /* #62CB91 */
+    --success-foreground: 157 28% 10%;
+
+    --warning: 40 74% 65%;               /* #E8BC65 */
+    --warning-foreground: 157 28% 10%;
+
+    --destructive: 3 81% 70%;            /* #F17C76 */
+    --destructive-foreground: 157 28% 10%;
+
+    --info: 215 74% 72%;                 /* #80AEED */
+    --info-foreground: 157 28% 10%;
+
+    --border: 139 13% 25%;               /* #38483D */
+    --input: 139 13% 27%;
+    --ring: 153 40% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .page-title {
+    @apply font-heading text-[24px] sm:text-[26px] lg:text-[28px] font-semibold tracking-tight text-foreground leading-tight;
+  }
+
+  .section-title {
+    @apply font-heading text-[17px] lg:text-[18px] font-semibold tracking-tight text-foreground;
+  }
+
+  .kpi-figure {
+    @apply font-heading text-[26px] lg:text-[30px] font-semibold tracking-tight tabular-nums leading-none;
+  }
+
+  .surface-card {
+    @apply bg-card border border-border rounded-[12px] shadow-card;
+  }
+
+  .surface-subtle {
+    @apply bg-surface-secondary border border-border rounded-[10px];
+  }
+
+  .table-head-cell {
+    @apply text-[12px] font-semibold uppercase tracking-wide text-muted-foreground whitespace-nowrap;
+  }
+}
+
+/* Refined custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Sidebar scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print layout for A4 documents */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

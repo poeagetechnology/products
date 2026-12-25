@@ -1,0 +1,17 @@
+export const BRAND = {
+  fullName: 'Poeage Jewellery Billing & Stock Management System',
+  shortName: 'Poeage Jewellery',
+  tagline: 'Precision in Every Gram. Excellence in Every Transaction.',
+  developer: 'Poeage',
+  companyTagline: 'Where Innovation Meets Excellence',
+  websiteUrl: 'https://poeagetechnology.com',
+  localLogoPath: '/logo.png',
+  remoteLogoFallback: '/logo.png',
+  demoBadgeText: 'DEMO MODE',
+  demoInvoiceNotice: 'DEMONSTRATION — NOT A VALID TAX INVOICE',
+  locale: 'en-IN',
+  currencyCode: 'INR',
+  currencySymbol: '₹',
+  timezone: 'Asia/Kolkata',
+  defaultDateFormat: 'dd MMM yyyy',
+} as const;

@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+*.log
+.DS_Store
+coverage
+test-results
+playwright-report
+*.local
+.vscode
+.idea
+backups/
+uploads/

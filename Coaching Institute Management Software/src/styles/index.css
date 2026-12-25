@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-plum: var(--plum);
+  --color-indigo: var(--secondary-indigo);
+  --color-coral: var(--accent-coral);
+  --color-mint: var(--accent-mint);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-sidebar: var(--sidebar);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-info: var(--status-info);
+  --color-pending: var(--status-pending);
+  --color-inactive: var(--status-inactive);
+}
+
+:root {
+  color-scheme: light;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --plum: #31204f;
+  --secondary-indigo: #4338ca;
+  --accent-coral: #f97360;
+  --accent-mint: #10b981;
+  --bg: #f7f7fc;
+  --surface: #ffffff;
+  --surface-elevated: #fcfbff;
+  --sidebar: #ffffff;
+  --text-primary: #201b33;
+  --text-secondary: #716b85;
+  --border-color: #e6e3f0;
+
+  --status-success: #15803d;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+  --status-info: #2563eb;
+  --status-pending: #9333ea;
+  --status-inactive: #64748b;
+
+  --shadow-card: 0 1px 2px rgba(32, 27, 51, 0.04), 0 4px 12px rgba(49, 32, 79, 0.04);
+  --shadow-elevated: 0 12px 32px rgba(32, 27, 51, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --primary: #a78bfa;
+  --primary-foreground: #100f1a;
+  --plum: #c4b5fd;
+  --secondary-indigo: #818cf8;
+  --accent-coral: #fb8a78;
+  --accent-mint: #34d399;
+  --bg: #100f1a;
+  --surface: #211d33;
+  --surface-elevated: #2c2742;
+  --sidebar: #171425;
+  --text-primary: #f5f3ff;
+  --text-secondary: #b2acc7;
+  --border-color: #39334e;
+
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --status-info: #60a5fa;
+  --status-pending: #c084fc;
+  --status-inactive: #94a3b8;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  border-color: var(--border-color);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.developer-credit-gradient {
+  background: linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 107, 133, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 107, 133, 0.46);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .card-surface {
+    box-shadow: none !important;
+    border-color: #d4d4d8 !important;
+  }
+}

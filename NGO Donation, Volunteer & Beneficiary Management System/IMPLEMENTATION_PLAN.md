@@ -1,0 +1,11 @@
+# IMPLEMENTATION PLAN — Poeage NGO Manager
+
+1. **Phase 1 — Foundation**: Configure Vite, React 19, TypeScript strict, Tailwind CSS v4, ESLint, Vitest, Vercel SPA routing.
+2. **Phase 2 — Data Layer**: Strongly typed models, Dexie v1 schema with indexes, deterministic Tamil Nadu NGO seed dataset, JSON/ZIP backup & restore.
+3. **Phase 3 — Business Services**: Currency (integer paise), donation confirmation/refund, receipt numbering, recurring generation, pledge fulfilment, campaign progress, fund balance & restricted fund validation, budget tracking, balanced journal entries, inventory movements, volunteer hours & overlap check, unique beneficiary counting, automation/notification engine, PDF/Excel/CSV export helpers.
+4. **Phase 4 — UI System & Shell**: Forest green / Deep teal / Warm amber theme (light & dark), Poeage branding & gradient credit, collapsible sidebar with all modules, sticky header, FY selector, Ctrl+K global search, notification centre, role switcher, ErrorBoundary, reusable DataTable/FormDialog/DetailDrawer/KpiCard/Charts.
+5. **Phase 5 — Donor & Fundraising Modules**: Dashboard, My Workspace, Calendar, Notifications, Donors, Groups, Follow-ups, Sponsorships, Donations, Receipts, Recurring, Campaigns, Pledges, In-Kind.
+6. **Phase 6 — Beneficiary & Volunteer Modules**: Beneficiaries, Applications, Eligibility Review, Cases, Assistance, Follow-ups, Households, Volunteers, Applications, Assignments, Attendance, Training, Certificates, Performance.
+7. **Phase 7 — Programs, CSR, Grants, Finance & Inventory**: Programs, Projects, Events, Field Activities, Milestones, CSR Partners/Projects, Grants, Funds, Allocations, Budgets, Income/Expenses/Reimbursements, Accounting/Financial Statements/Bank Reconciliation, Inventory, Warehouses, Procurement, Stock Movements, Relief Distribution.
+8. **Phase 8 — Impact, Organization, Portals, Reports & Admin**: Impact Dashboard/Indicators/Outcomes/Surveys/Stories, Employees/Departments/Branches/Tasks/Meetings/Documents/Compliance/Communications, Reports & Analytics suite, Donor Portal (Demo), Volunteer Portal (Demo), Activity History, Recycle Bin, Settings, Help & About.
+9. **Phase 9 — Testing & Verification**: Vitest unit & integration tests, typecheck, lint, production build, browser verification with screenshots & defect fixes.

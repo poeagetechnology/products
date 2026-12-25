@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Manrope", "DM Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-eucalyptus: var(--eucalyptus);
+  --color-forest: var(--forest);
+  --color-terracotta: var(--terracotta);
+  --color-sandstone: var(--sandstone);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-active: var(--sidebar-active-bg);
+  --color-sidebar-active-text: var(--sidebar-active-text);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-subtle: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-danger: var(--error);
+}
+
+:root {
+  /* Light Theme — Default (The Mindful Studio Operations System) */
+  --primary: #557764;
+  --primary-hover: #41604E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF2EC;
+  --eucalyptus: #77988A;
+  --forest: #304B40;
+  --terracotta: #BD8067;
+  --sandstone: #D7C4A5;
+
+  --bg: #F8F7F2;
+  --surface: #FFFFFF;
+  --surface-alt: #EEF2EC;
+
+  --sidebar-bg: #293D34;
+  --sidebar-active-bg: #496758;
+  --sidebar-active-text: #F2F7F1;
+  --sidebar-text: #D7E2DA;
+  --sidebar-muted: #9CB0A3;
+  --sidebar-border: #385145;
+
+  --text-primary: #29352D;
+  --text-secondary: #5E6C62;
+  --text-muted: #707B72;
+  --border-color: #DDE4DA;
+
+  --success: #27754A;
+  --success-bg: #E7F4EC;
+  --info: #326A91;
+  --info-bg: #E6F0F7;
+  --warning: #986319;
+  --warning-bg: #FBF3E4;
+  --error: #B74747;
+  --error-bg: #FBEAEA;
+}
+
+.dark {
+  /* Dark Theme */
+  --primary: #A4C4AA;
+  --primary-hover: #8DB394;
+  --primary-foreground: #161F1A;
+  --secondary: #304238;
+  --eucalyptus: #87B5A8;
+  --forest: #A4C4AA;
+  --terracotta: #E1AA91;
+  --sandstone: #E8D7B8;
+
+  --bg: #161F1A;
+  --surface: #26342C;
+  --surface-alt: #304238;
+
+  --sidebar-bg: #1B2A22;
+  --sidebar-active-bg: #30483B;
+  --sidebar-active-text: #F2F7F1;
+  --sidebar-text: #C9D8CC;
+  --sidebar-muted: #8FA496;
+  --sidebar-border: #2D4035;
+
+  --text-primary: #F0F5EE;
+  --text-secondary: #C1CDC2;
+  --text-muted: #97A699;
+  --border-color: #405448;
+
+  --success: #86D9A5;
+  --success-bg: #1E3A2A;
+  --info: #91BBE3;
+  --info-bg: #1E3347;
+  --warning: #EDCB87;
+  --warning-bg: #3E331D;
+  --error: #F3A4A4;
+  --error-bg: #432424;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-doc-serif {
+  font-family: var(--font-serif);
+}
+
+/* Subtle calm scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 40%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 65%, transparent);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print utilities */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

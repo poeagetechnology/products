@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default Light Theme tokens */
+  :root {
+    --background: 60 5% 96%;          /* #F5F5F4 */
+    --foreground: 222 15% 17%;        /* #252932 */
+
+    --card: 0 0% 100%;                /* #FFFFFF */
+    --card-foreground: 222 15% 17%;   /* #252932 */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 15% 17%;
+
+    --primary: 3 53% 47%;             /* #B83F39 */
+    --primary-hover: 3 53% 38%;       /* #95332E */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 11% 94%;         /* #EEEFF1 */
+    --secondary-foreground: 220 14% 22%; /* #303640 */
+
+    --gold: 38 38% 48%;               /* #A8864B */
+    --gold-foreground: 0 0% 100%;
+
+    --muted: 220 11% 94%;             /* #EEEFF1 */
+    --muted-foreground: 217 10% 45%;  /* #69717E */
+
+    --accent: 220 11% 92%;
+    --accent-foreground: 222 15% 17%;
+
+    --destructive: 355 53% 50%;       /* #C43D49 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 159 68% 30%;           /* #19815D */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 67% 42%;            /* #B47A24 */
+    --warning-foreground: 0 0% 100%;
+
+    --info: 212 51% 45%;              /* #396FAE */
+    --info-foreground: 0 0% 100%;
+
+    --border: 218 14% 89%;            /* #E0E3E8 */
+    --input: 218 14% 89%;
+    --ring: 3 53% 47%;
+
+    --sidebar: 220 14% 16%;           /* #242830 */
+    --sidebar-foreground: 220 14% 92%;
+    --sidebar-active: 345 15% 23%;    /* #443236 */
+    --sidebar-border: 220 12% 24%;
+
+    --radius: 0.625rem;               /* 10px */
+  }
+
+  /* Cinematic Dark Theme (Default) */
+  .dark {
+    --background: 220 16% 7%;         /* #101216 */
+    --foreground: 40 12% 95%;         /* #F4F3F1 */
+
+    --card: 216 17% 12%;              /* #191D23 */
+    --card-foreground: 40 12% 95%;    /* #F4F3F1 */
+
+    --popover: 216 17% 12%;
+    --popover-foreground: 40 12% 95%;
+
+    --primary: 2 62% 55%;             /* #D44B45 */
+    --primary-hover: 2 55% 47%;       /* #B93B36 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 13% 15%;         /* #22262D */
+    --secondary-foreground: 40 12% 95%;
+
+    --gold: 37 47% 60%;               /* #C9A56A */
+    --gold-foreground: 220 16% 7%;
+
+    --muted: 218 17% 17%;             /* #232831 */
+    --muted-foreground: 215 12% 57%;  /* #84909E */
+
+    --accent: 218 17% 17%;            /* #232831 */
+    --accent-foreground: 40 12% 95%;
+
+    --destructive: 358 80% 71%;       /* #F17B80 */
+    --destructive-foreground: 220 16% 7%;
+
+    --success: 156 48% 56%;           /* #59C599 */
+    --success-foreground: 220 16% 7%;
+
+    --warning: 39 75% 65%;            /* #E9BA66 */
+    --warning-foreground: 220 16% 7%;
+
+    --info: 216 69% 70%;              /* #7CA7E8 */
+    --info-foreground: 220 16% 7%;
+
+    --border: 216 15% 23%;            /* #323944 */
+    --input: 216 15% 23%;
+    --ring: 3 68% 66%;                /* #E3736D */
+
+    --sidebar: 223 17% 8%;            /* #111318 */
+    --sidebar-foreground: 216 12% 71%; /* #ADB4BF */
+    --sidebar-active: 349 18% 19%;    /* #38272A */
+    --sidebar-border: 216 15% 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Screenplay formatting helpers */
+.screenplay-page {
+  font-family: 'Courier Prime', ui-monospace, SFMono-Regular, monospace;
+  line-height: 1.45;
+  font-size: 13.5px;
+}
+.screenplay-scene-heading {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.screenplay-action {
+  margin-bottom: 0.75rem;
+}
+.screenplay-character {
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-left: 35%;
+  margin-top: 0.75rem;
+}
+.screenplay-parenthetical {
+  margin-left: 28%;
+  font-style: italic;
+}
+.screenplay-dialogue {
+  margin-left: 18%;
+  margin-right: 18%;
+  margin-bottom: 0.5rem;
+}
+.screenplay-transition {
+  text-transform: uppercase;
+  text-align: right;
+  font-weight: 700;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print helpers */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

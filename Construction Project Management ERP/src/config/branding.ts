@@ -1,0 +1,20 @@
+export const BRANDING = {
+  productName: 'Poeage Construction Project Management ERP',
+  shortName: 'Poeage Construction ERP',
+  shortMark: 'Poeage',
+  companyName: 'Poeage',
+  companyWebsite: 'https://poeagetechnology.com',
+  companyTagline: 'Where Innovation Meets Excellence',
+  productTagline: 'Plan Better. Build Smarter. Deliver Excellence.',
+  logoUrl: '/images/legendary-one-logo.png',
+  externalLogoUrl: '/logo.png',
+  poweredBy: 'Powered by Poeage',
+  developerCreditPrefix: 'Crafted By ',
+  developerCreditLink: 'Poeage',
+  gradient:
+    'linear-gradient(90deg, #0005FB 0%, #0025E9 35%, #0074C2 72%, #008DB7 100%)',
+  dbName: 'poeage-construction-erp',
+  currency: 'INR',
+  currencySymbol: '₹',
+  financialYearLabel: 'FY 2026-27',
+} as const

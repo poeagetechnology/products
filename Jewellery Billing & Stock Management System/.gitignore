@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+.vercel/
+*.log
+tmp/
+temp-backups/
+*.backup.json

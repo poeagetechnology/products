@@ -1,0 +1,236 @@
+import { UserRole } from '@/types/models';
+
+export interface RoleDefinition {
+  id: UserRole;
+  label: string;
+  shortLabel: string;
+  description: string;
+  permissions: {
+    viewAcquisitionCost: boolean;
+    manageSellers: boolean;
+    approveInspections: boolean;
+    approveValuations: boolean;
+    approvePurchases: boolean;
+    manageRefurbishment: boolean;
+    approvePricing: boolean;
+    manageReservations: boolean;
+    finalizeSales: boolean;
+    approveCommissions: boolean;
+    viewFinancialReports: boolean;
+    adjustStock: boolean;
+    manageAdmin: boolean;
+  };
+}
+
+export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
+  administrator: {
+    id: 'administrator',
+    label: 'Administrator',
+    shortLabel: 'Admin',
+    description: 'Full demonstration access across configuration, operations, reports, and data management.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: true,
+      approveInspections: true,
+      approveValuations: true,
+      approvePurchases: true,
+      manageRefurbishment: true,
+      approvePricing: true,
+      manageReservations: true,
+      finalizeSales: true,
+      approveCommissions: true,
+      viewFinancialReports: true,
+      adjustStock: true,
+      manageAdmin: true,
+    },
+  },
+  business_owner: {
+    id: 'business_owner',
+    label: 'Business Owner',
+    shortLabel: 'Owner',
+    description: 'Executive oversight of inventory investment, profitability, approvals, and branch performance.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: true,
+      approveInspections: true,
+      approveValuations: true,
+      approvePurchases: true,
+      manageRefurbishment: true,
+      approvePricing: true,
+      manageReservations: true,
+      finalizeSales: true,
+      approveCommissions: true,
+      viewFinancialReports: true,
+      adjustStock: true,
+      manageAdmin: false,
+    },
+  },
+  showroom_manager: {
+    id: 'showroom_manager',
+    label: 'Showroom Manager',
+    shortLabel: 'Manager',
+    description: 'Day-to-day showroom operations, enquiries, bookings, pricing reviews, and team coordination.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: true,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: true,
+      approvePricing: true,
+      manageReservations: true,
+      finalizeSales: true,
+      approveCommissions: false,
+      viewFinancialReports: true,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  acquisition_executive: {
+    id: 'acquisition_executive',
+    label: 'Vehicle Acquisition Executive',
+    shortLabel: 'Acquisition',
+    description: 'Seller enquiries, sourcing, negotiations, appointments, and acquisition coordination.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: true,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: false,
+      approvePricing: false,
+      manageReservations: false,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  vehicle_evaluator: {
+    id: 'vehicle_evaluator',
+    label: 'Vehicle Evaluator',
+    shortLabel: 'Evaluator',
+    description: 'Condition assessments, damage mapping, comparable valuations, and refurb estimates.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: true,
+      approveInspections: true,
+      approveValuations: true,
+      approvePurchases: false,
+      manageRefurbishment: true,
+      approvePricing: false,
+      manageReservations: false,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  inventory_manager: {
+    id: 'inventory_manager',
+    label: 'Inventory Manager',
+    shortLabel: 'Inventory',
+    description: 'Stock registration, stockyards, vehicle transfers, audits, and lifecycle statuses.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: false,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: true,
+      approvePricing: false,
+      manageReservations: true,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: true,
+      manageAdmin: false,
+    },
+  },
+  refurbishment_coordinator: {
+    id: 'refurbishment_coordinator',
+    label: 'Refurbishment Coordinator',
+    shortLabel: 'Refurb',
+    description: 'Workshop job cards, repair estimates, parts/labour tracking, and quality review.',
+    permissions: {
+      viewAcquisitionCost: false,
+      manageSellers: false,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: true,
+      approvePricing: false,
+      manageReservations: false,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  sales_consultant: {
+    id: 'sales_consultant',
+    label: 'Sales Consultant',
+    shortLabel: 'Sales',
+    description: 'Buyer CRM, vehicle matching, test drives, quotations, and reservations (cost-restricted).',
+    permissions: {
+      viewAcquisitionCost: false,
+      manageSellers: false,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: false,
+      approvePricing: false,
+      manageReservations: true,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  documentation_executive: {
+    id: 'documentation_executive',
+    label: 'Documentation Executive',
+    shortLabel: 'Docs',
+    description: 'Ownership checklists, transfer progress, insurance coordination, and handovers.',
+    permissions: {
+      viewAcquisitionCost: false,
+      manageSellers: false,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: false,
+      approvePricing: false,
+      manageReservations: false,
+      finalizeSales: false,
+      approveCommissions: false,
+      viewFinancialReports: false,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+  accountant: {
+    id: 'accountant',
+    label: 'Accountant',
+    shortLabel: 'Accounts',
+    description: 'Payables, receivables, expenses, cash counter, daybook, and vehicle profitability.',
+    permissions: {
+      viewAcquisitionCost: true,
+      manageSellers: false,
+      approveInspections: false,
+      approveValuations: false,
+      approvePurchases: false,
+      manageRefurbishment: false,
+      approvePricing: false,
+      manageReservations: false,
+      finalizeSales: true,
+      approveCommissions: true,
+      viewFinancialReports: true,
+      adjustStock: false,
+      manageAdmin: false,
+    },
+  },
+};

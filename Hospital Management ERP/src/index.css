@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #087f8c;
+  --primary-hover: #066873;
+  --primary-foreground: #ffffff;
+  --secondary: #183b56;
+  --secondary-foreground: #ffffff;
+  --accent: #36b8a0;
+  --accent-foreground: #ffffff;
+
+  --background: #f4f8fa;
+  --foreground: #172b3a;
+  --card: #ffffff;
+  --card-foreground: #172b3a;
+  --surface: #eaf2f5;
+
+  --sidebar: #102d40;
+  --sidebar-active: #1b4255;
+  --sidebar-foreground: #eef5f8;
+
+  --muted: #eaf2f5;
+  --muted-foreground: #607584;
+  --subtle-text: #81919d;
+
+  --border: #dce6eb;
+  --input: #dce6eb;
+  --ring: #087f8c;
+
+  --success: #16835d;
+  --success-foreground: #ffffff;
+  --warning: #b7791f;
+  --warning-foreground: #ffffff;
+  --danger: #c83c4d;
+  --danger-foreground: #ffffff;
+  --info: #2879bd;
+  --info-foreground: #ffffff;
+}
+
+.dark {
+  --primary: #42c0bf;
+  --primary-hover: #35a8a7;
+  --primary-foreground: #091923;
+  --secondary: #1b2c38;
+  --secondary-foreground: #eef5f8;
+  --accent: #42c0bf;
+  --accent-foreground: #091923;
+
+  --background: #0b141d;
+  --foreground: #eef5f8;
+  --card: #14212c;
+  --card-foreground: #eef5f8;
+  --surface: #1b2c38;
+
+  --sidebar: #091923;
+  --sidebar-active: #173b48;
+  --sidebar-foreground: #eef5f8;
+
+  --muted: #1b2c38;
+  --muted-foreground: #a0b2bf;
+  --subtle-text: #7e92a0;
+
+  --border: #2a3d49;
+  --input: #2a3d49;
+  --ring: #42c0bf;
+
+  --success: #53c99a;
+  --success-foreground: #091923;
+  --warning: #ebc16a;
+  --warning-foreground: #091923;
+  --danger: #f07887;
+  --danger-foreground: #091923;
+  --info: #76b8f0;
+  --info-foreground: #091923;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbar for sidebar navigation */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printable A4 styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #172b3a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}

@@ -1,0 +1,151 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/sora/500.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme — Helios Project Intelligence */
+    --background: 84 26% 96%;         /* #F5F7F2 */
+    --foreground: 157 25% 14%;        /* #1B2D26 */
+    --card: 0 0% 100%;                /* #FFFFFF */
+    --card-foreground: 157 25% 14%;   /* #1B2D26 */
+    --popover: 0 0% 100%;             /* #FFFFFF */
+    --popover-foreground: 157 25% 14%;
+    --primary: 164 53% 23%;           /* #1B5948 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 120 20% 94%;         /* #EDF3ED */
+    --secondary-foreground: 157 25% 14%;
+    --muted: 120 20% 94%;             /* #EDF3ED */
+    --muted-foreground: 143 8% 45%;   /* #697B70 */
+    --accent: 39 81% 55%;             /* #E9A82D */
+    --accent-foreground: 157 25% 14%;
+    --destructive: 0 72% 51%;         /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 127 15% 88%;            /* #DCE5DD */
+    --input: 127 15% 88%;
+    --ring: 164 53% 23%;
+    --radius: 0.625rem;
+
+    --sidebar-bg: #102E27;
+    --sidebar-fg: #E6F0EC;
+    --sidebar-muted: #8FA99A;
+    --sidebar-border: #1F453B;
+    --sidebar-active: #DDEDE4;
+    --sidebar-active-fg: #102E27;
+    --warm-highlight: #FFF7E3;
+    --text-secondary: #56695F;
+  }
+
+  .dark {
+    /* Dark Theme — Helios Project Intelligence */
+    --background: 154 27% 9%;         /* #101C17 */
+    --foreground: 133 38% 95%;        /* #EFF8F1 */
+    --card: 152 29% 13%;              /* #172A21 */
+    --card-foreground: 133 38% 95%;
+    --popover: 148 27% 17%;           /* #20382B */
+    --popover-foreground: 133 38% 95%;
+    --primary: 151 54% 65%;           /* #76D6A7 */
+    --primary-foreground: 154 27% 9%;
+    --secondary: 148 27% 17%;         /* #20382B */
+    --secondary-foreground: 133 38% 95%;
+    --muted: 148 27% 17%;
+    --muted-foreground: 145 14% 61%;  /* #8FA99A */
+    --accent: 41 90% 67%;             /* #F7C65C */
+    --accent-foreground: 154 27% 9%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 144 21% 24%;            /* #30493A */
+    --input: 144 21% 24%;
+    --ring: 151 54% 65%;
+
+    --sidebar-bg: #0C241B;
+    --sidebar-fg: #EFF8F1;
+    --sidebar-muted: #8FA99A;
+    --sidebar-border: #1E3B2E;
+    --sidebar-active: #20382B;
+    --sidebar-active-fg: #76D6A7;
+    --warm-highlight: #2C2618;
+    --text-secondary: #B1C7B8;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Sora', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.warm-highlight {
+  background-color: var(--warm-highlight);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 148, 135, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 148, 135, 0.55);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}

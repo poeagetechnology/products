@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.625rem;
+
+  /* Exact Aurum Ledger Light Theme Tokens */
+  --poeage-primary: #651D32;
+  --poeage-primary-hover: #4D1527;
+  --poeage-deep-ink: #242127;
+  --poeage-gold: #B58A43;
+  --poeage-gold-muted: #D8BF8A;
+  --poeage-champagne: #F7F5F0;
+  --poeage-app-bg: #F9F8F5;
+  --poeage-card-bg: #FFFFFF;
+  --poeage-secondary-bg: #F0ECE5;
+  --poeage-sidebar-bg: #28232A;
+  --poeage-sidebar-active: #40323C;
+  --poeage-sidebar-text: #D8D1D8;
+  --poeage-sidebar-muted: #9D94A0;
+  --poeage-text-primary: #252229;
+  --poeage-text-secondary: #625D66;
+  --poeage-text-muted: #77717B;
+  --poeage-border: #E5E0D8;
+
+  /* Semantic Colours */
+  --poeage-success: #16734A;
+  --poeage-warning: #A56916;
+  --poeage-danger: #BE3945;
+  --poeage-info: #275F9D;
+  --poeage-reserved: #7754A1;
+  --poeage-transit: #226D87;
+  --poeage-archived: #74717A;
+
+  /* HSL mappings for shadcn/ui tokens */
+  --background: 45 25% 97%;
+  --foreground: 266 9% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 266 9% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 266 9% 15%;
+  --primary: 343 55% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 24% 92%;
+  --secondary-foreground: 266 9% 15%;
+  --muted: 38 24% 92%;
+  --muted-foreground: 274 5% 40%;
+  --accent: 38 30% 91%;
+  --accent-foreground: 266 9% 15%;
+  --destructive: 355 54% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 37 19% 87%;
+  --input: 37 19% 85%;
+  --ring: 343 55% 25%;
+}
+
+.dark {
+  /* Exact Aurum Ledger Dark Theme Tokens */
+  --poeage-primary: #CE92A7;
+  --poeage-primary-hover: #DFADC0;
+  --poeage-deep-ink: #F3EFF3;
+  --poeage-gold: #D8B775;
+  --poeage-gold-muted: #9D834E;
+  --poeage-champagne: #221F25;
+  --poeage-app-bg: #17151A;
+  --poeage-card-bg: #221F25;
+  --poeage-secondary-bg: #2D2930;
+  --poeage-sidebar-bg: #141217;
+  --poeage-sidebar-active: #2E252D;
+  --poeage-sidebar-text: #E2DCE3;
+  --poeage-sidebar-muted: #9E96A1;
+  --poeage-text-primary: #F3EFF3;
+  --poeage-text-secondary: #BDB5BF;
+  --poeage-text-muted: #9C939E;
+  --poeage-border: #3B3540;
+
+  --background: 264 11% 9%;
+  --foreground: 300 13% 95%;
+  --card: 270 8% 13%;
+  --card-foreground: 300 13% 95%;
+  --popover: 270 8% 14%;
+  --popover-foreground: 300 13% 95%;
+  --primary: 339 38% 69%;
+  --primary-foreground: 264 11% 9%;
+  --secondary: 274 8% 17%;
+  --secondary-foreground: 300 13% 95%;
+  --muted: 274 8% 17%;
+  --muted-foreground: 288 7% 73%;
+  --accent: 274 8% 20%;
+  --accent-foreground: 300 13% 95%;
+  --destructive: 355 62% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 273 9% 23%;
+  --input: 273 9% 25%;
+  --ring: 339 38% 69%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--poeage-app-bg);
+    color: var(--poeage-text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 113, 123, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 113, 123, 0.55);
+}
+
+/* Print styles for A4 invoices, tags, estimates, and reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-page-break {
+    page-break-after: always;
+  }
+  .print-avoid-break {
+    page-break-inside: avoid;
+  }
+  @page {
+    margin: 10mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

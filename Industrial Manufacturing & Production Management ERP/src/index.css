@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Exact Light Theme Tokens */
+    --brand-blue: #2D5376;
+    --brand-graphite: #202A34;
+    --brand-orange: #E47B28;
+    --brand-steel: #708497;
+    --brand-warm: #FFF1E4;
+    --brand-selected: #DEEAF3;
+
+    /* Semantic Colors */
+    --status-completed: #15803D;
+    --status-progress: #2563EB;
+    --status-warning: #B45309;
+    --status-critical: #DC2626;
+    --status-hold: #7C3AED;
+    --status-inactive: #64748B;
+
+    /* Sidebar */
+    --sidebar-bg: #202A34;
+    --sidebar-fg: #E6EDF3;
+    --sidebar-muted: #98A9B9;
+    --sidebar-border: #2F3E4D;
+    --sidebar-active: #2D5376;
+
+    /* HSL Variables for shadcn/ui & Tailwind */
+    --background: 204 24% 96%; /* #F2F5F7 */
+    --foreground: 209 28% 17%; /* #202D39 */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 209 28% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 28% 17%;
+    --primary: 209 45% 32%; /* #2D5376 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 207 29% 93%; /* #E8EEF3 */
+    --secondary-foreground: 209 28% 17%;
+    --muted: 207 29% 93%;
+    --muted-foreground: 207 12% 48%; /* #6C7D8B */
+    --accent: 27 78% 53%; /* #E47B28 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%; /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 206 23% 88%; /* #D9E2E9 */
+    --input: 206 23% 88%;
+    --ring: 209 45% 32%;
+    --radius: 0.4375rem; /* 7px */
+  }
+
+  .dark {
+    /* Exact Dark Theme Tokens */
+    --brand-blue: #86B8E3;
+    --brand-graphite: #19232D;
+    --brand-orange: #FFA756;
+    --brand-steel: #8D9DAD;
+    --brand-warm: #2E241C;
+    --brand-selected: #273847;
+
+    --sidebar-bg: #19232D;
+    --sidebar-fg: #F0F5F8;
+    --sidebar-muted: #8D9DAD;
+    --sidebar-border: #2C3D4C;
+    --sidebar-active: #273847;
+
+    --background: 210 30% 9%; /* #10171E */
+    --foreground: 203 33% 96%; /* #F0F5F8 */
+    --card: 209 30% 16%; /* #1D2A36 */
+    --card-foreground: 203 33% 96%;
+    --popover: 208 29% 22%; /* #273847 */
+    --popover-foreground: 203 33% 96%;
+    --primary: 208 62% 71%; /* #86B8E3 */
+    --primary-foreground: 210 30% 9%;
+    --secondary: 208 29% 22%; /* #273847 */
+    --secondary-foreground: 203 33% 96%;
+    --muted: 208 29% 22%;
+    --muted-foreground: 210 15% 62%; /* #8D9DAD */
+    --accent: 29 100% 67%; /* #FFA756 */
+    --accent-foreground: 210 30% 9%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 207 24% 27%; /* #354756 */
+    --input: 207 24% 27%;
+    --ring: 208 62% 71%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'IBM Plex Sans', 'Roboto', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 132, 151, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 132, 151, 0.55);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print layout helpers */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
